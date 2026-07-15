@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oferta Académica - ITLA</title>
+
+  <style>
+    :root {
+      --azul: #073b7a;
+      --azul-oscuro: #061f45;
+      --celeste: #0ea5d8;
+      --dorado: #f4b942;
+      --gris: #667085;
+      --fondo: #f4f8fb;
+      --sombra: 0 18px 45px rgba(7, 38, 79, 0.16);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--fondo);
+      color: #172033;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .oferta-hero {
+      min-height: 430px;
+      padding: 90px 7%;
+      background:
+        linear-gradient(90deg, rgba(6, 31, 69, 0.95), rgba(7, 59, 122, 0.82)),
+        url("portada3.jpeg");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .oferta-hero div {
+      max-width: 850px;
+    }
+
+    .etiqueta {
+      color: var(--dorado);
+      text-transform: uppercase;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .oferta-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .oferta-hero p {
+      max-width: 680px;
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .volver-oferta {
+      display: inline-block;
+      margin-top: 26px;
+      background: var(--dorado);
+      color: #211500;
+      padding: 13px 22px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+
+    .oferta-panel {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      padding: 80px 7%;
+    }
+
+    .carrera-destacada {
+      min-height: 560px;
+      background:
+        linear-gradient(160deg, rgba(7, 59, 122, 0.96), rgba(14, 165, 216, 0.82)),
+        url("informatica-banner.jpg");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      border-radius: 10px;
+      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: var(--sombra);
+      border-top: 7px solid var(--dorado);
+    }
+
+    .carrera-destacada span {
+      color: var(--dorado);
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .carrera-destacada h2 {
+      font-size: 2.4rem;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .carrera-destacada p {
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 22px;
+    }
+
+    .carrera-destacada a {
+      width: fit-content;
+      background: var(--dorado);
+      color: #211500;
+      padding: 13px 22px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+
+    .lista-carreras {
+      display: grid;
+      gap: 14px;
+    }
+
+    .lista-carreras a {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 18px;
+      align-items: center;
+      background: white;
+      border: 1px solid #e4edf7;
+      border-left: 6px solid var(--celeste);
+      border-radius: 8px;
+      padding: 20px;
+      color: inherit;
+      box-shadow: 0 8px 22px rgba(7, 38, 79, 0.08);
+      transition: 0.25s ease;
+    }
+
+    .lista-carreras a:hover {
+      transform: translateX(8px);
+      border-left-color: var(--dorado);
+      box-shadow: var(--sombra);
+    }
+
+    .lista-carreras span {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      background: var(--azul-oscuro);
+      color: var(--dorado);
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    .lista-carreras h3 {
+      color: var(--azul-oscuro);
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .lista-carreras p {
+      color: var(--gris);
+    }
+
+    .oferta-franja {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--azul-oscuro);
+      color: white;
+      text-align: center;
+    }
+
+    .oferta-franja div {
+      padding: 34px 20px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .oferta-franja strong {
+      display: block;
+      color: var(--dorado);
+      font-size: 2.4rem;
+    }
+
+    .oferta-franja span {
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .oferta-panel,
+      .oferta-franja {
+        grid-template-columns: 1fr;
+      }
+
+      .carrera-destacada {
+        min-height: 390px;
+      }
+
+      .lista-carreras a {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="oferta-hero">
+    <div>
+      <p class="etiqueta">Oferta académica</p>
+      <h1>Carreras Técnicas del ITLA</h1>
+      <p>
+        Elige una formación práctica, moderna y orientada al mundo laboral.
+        Contamos con ocho carreras técnicas para impulsar tu futuro.
+      </p>
+
+      <a href="index.html" class="volver-oferta">Volver al inicio</a>
+    </div>
+  </section>
+
+  <section class="oferta-panel">
+
+    <div class="carrera-destacada">
+      <span>Área tecnológica</span>
+      <h2>BTP en Informática</h2>
+      <p>Aprende programación, desarrollo web, redes, bases de datos y soporte técnico.</p>
+      <a href="informatica.html">Ver carrera</a>
+    </div>
+
+    <div class="lista-carreras">
+
+      <a href="mecanica.html">
+        <span>01</span>
+        <div>
+          <h3>Mecánica Automotriz</h3>
+          <p>Motores, diagnóstico y mantenimiento vehicular.</p>
+        </div>
+      </a>
+
+      <a href="refrigeracion.html">
+        <span>02</span>
+        <div>
+          <h3>Refrigeración</h3>
+          <p>Climatización, instalación y servicio técnico.</p>
+        </div>
+      </a>
+
+      <a href="salud.html">
+        <span>03</span>
+        <div>
+          <h3>Salud y Nutrición</h3>
+          <p>Bienestar, prevención y orientación comunitaria.</p>
+        </div>
+      </a>
+
+      <a href="electricidad.html">
+        <span>04</span>
+        <div>
+          <h3>Electricidad</h3>
+          <p>Instalaciones eléctricas, energía y seguridad.</p>
+        </div>
+      </a>
+
+      <a href="madera.html">
+        <span>05</span>
+        <div>
+          <h3>Industria de la Madera</h3>
+          <p>Diseño, carpintería y producción de muebles.</p>
+        </div>
+      </a>
+
+      <a href="electronica.html">
+        <span>06</span>
+        <div>
+          <h3>Electrónica</h3>
+          <p>Circuitos, medición y automatización básica.</p>
+        </div>
+      </a>
+
+      <a href="estructuras.html">
+        <span>07</span>
+        <div>
+          <h3>Estructuras Metálicas</h3>
+          <p>Soldadura, fabricación y montaje técnico.</p>
+        </div>
+      </a>
+
+
+    </div>
+
+  </section>
+
+  <section class="oferta-franja">
+    <div>
+      <strong>8</strong>
+      <span>Carreras técnicas</span>
+    </div>
+
+    <div>
+      <strong>3</strong>
+      <span>Años de formación</span>
+    </div>
+
+    <div>
+      <strong>ITLA</strong>
+      <span>Excelencia técnica</span>
+    </div>
+  </section>
+
+</body>
+</html>
